@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+
+# Environment (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+# Additional build files
+build/
+.vite/
+
+# Additional Python files
+env/
+.mypy_cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Private keys
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Testing coverage
+coverage/
+.coverage
+htmlcov/
+
+# Windows system files
+desktop.ini
+
+# Generated modernization tooling
+.github/modernize/

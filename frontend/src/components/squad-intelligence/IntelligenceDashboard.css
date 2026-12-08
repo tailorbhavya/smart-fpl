@@ -1,0 +1,722 @@
+
+/* Squad Intelligence */
+
+.si-dashboard {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.si-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.si-header h2 {
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.si-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.si-analyse-btn {
+  flex: none;
+  padding: 0.75rem 1.4rem;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  color: var(--solid);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.si-analyse-btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.si-analyse-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.si-analyse-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.si-status {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.si-error {
+  margin: 1.25rem 0 0;
+  padding: 0.8rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--live);
+  font-size: 0.9rem;
+}
+
+.si-results {
+  margin-top: 2rem;
+}
+
+.si-score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.si-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+.si-score + .si-score {
+  border-left: 1px solid var(--line);
+}
+
+.si-score span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.si-score strong {
+  color: var(--ink);
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.si-score small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 760px) {
+  .si-dashboard {
+    margin-top: 2.5rem;
+  }
+
+  .si-score {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .si-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .si-analyse-btn {
+    width: 100%;
+  }
+
+  .si-score {
+    gap: 0.4rem;
+    padding: 0.85rem 0.65rem;
+  }
+
+  .si-score span {
+    font-size: 0.65rem;
+    letter-spacing: 0.02em;
+  }
+
+  .si-score strong {
+    font-size: 1.6rem;
+  }
+
+  .si-score small {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .si-analyse-btn {
+    transition: none;
+  }
+}
+
+/* Analysis sections */
+
+.si-section {
+  margin-top: 2.5rem;
+}
+
+.si-section h3 {
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.si-description {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.si-footnote {
+  margin: 0.8rem 0 0;
+  font-size: 0.8rem;
+}
+
+/* Performance table */
+
+.si-table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.si-table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.si-table th,
+.si-table td {
+  padding: 0.9rem 1.25rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.si-table th:first-child,
+.si-table td:first-child {
+  text-align: left;
+}
+
+.si-table thead th {
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.si-table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.si-table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.si-table tbody td:first-child {
+  color: var(--muted);
+}
+
+.si-table tbody td:nth-child(2) {
+  font-weight: 600;
+}
+
+/* Positional strength */
+
+.si-position-list {
+  padding: 0 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.si-position-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 55px;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.15rem 0;
+}
+
+.si-position-row + .si-position-row {
+  border-top: 1px solid var(--line);
+}
+
+.si-position-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.si-position-label small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.si-position-track {
+  height: 6px;
+  overflow: hidden;
+  background: var(--line-strong);
+  border-radius: 4px;
+}
+
+.si-position-fill {
+  height: 100%;
+  background: var(--ink);
+  border-radius: 4px;
+}
+
+.si-position-score {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Squad insights */
+
+.si-insight-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.si-insight-list {
+  padding: 0 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.si-insight {
+  padding: 1.25rem 0;
+}
+
+.si-insight + .si-insight {
+  border-top: 1px solid var(--line);
+}
+
+.si-insight-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.si-insight-heading h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.si-insight p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.si-severity {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.si-severity--critical {
+  color: #e57373;
+}
+
+.si-severity--warning {
+  color: #d4b06a;
+}
+
+.si-severity--positive {
+  color: #8dbb96;
+}
+
+.si-severity--neutral {
+  color: var(--muted);
+}
+
+/* Responsive analysis */
+
+@media (max-width: 640px) {
+  .si-table th,
+  .si-table td {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .si-position-list,
+  .si-insight-list {
+    padding: 0 0.9rem;
+  }
+
+  .si-position-row {
+    grid-template-columns: 95px minmax(0, 1fr) 40px;
+    gap: 0.75rem;
+  }
+
+  .si-position-label {
+    font-size: 0.8rem;
+  }
+
+  .si-section {
+    margin-top: 2rem;
+  }
+}
+
+/* Transfer recommendations */
+
+.si-transfer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.si-transfer-group {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.si-transfer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.si-transfer-label {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.si-transfer-head h4 {
+  margin: 0.5rem 0 0.3rem;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.si-transfer-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.si-transfer-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  flex: none;
+}
+
+.si-transfer-rating strong {
+  color: var(--ink);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.si-transfer-rating small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.si-transfer-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+}
+
+.si-transfer-table {
+  min-width: 400px;
+}
+
+.si-transfer-player {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.si-transfer-player strong {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.si-transfer-player small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.si-transfer-gain {
+  color: #8dbb96;
+  font-weight: 600;
+}
+
+/* Recommendation explanations */
+
+.si-transfer-reasons {
+  padding: 0 1.25rem;
+}
+
+.si-transfer-detail {
+  padding: 0.9rem 0;
+}
+
+.si-transfer-detail + .si-transfer-detail {
+  border-top: 1px solid var(--line);
+}
+
+.si-transfer-detail summary {
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.si-transfer-detail summary:hover {
+  color: var(--muted);
+}
+
+.si-transfer-detail summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.si-transfer-detail ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.8rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.si-transfer-empty {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Responsive transfer recommendations */
+
+@media (max-width: 640px) {
+  .si-transfer-head {
+    padding: 1rem;
+  }
+
+  .si-transfer-reasons {
+    padding: 0 1rem;
+  }
+
+  .si-transfer-head h4 {
+    font-size: 1.05rem;
+  }
+
+  .si-transfer-rating strong {
+    font-size: 1.5rem;
+  }
+}
+
+/* Captaincy recommendations */
+
+.si-captain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.si-captain-card {
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.si-captain-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.si-captain-card h4 {
+  margin: 0.75rem 0 0.35rem;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.si-captain-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.si-captain-score {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.si-captain-score strong {
+  color: var(--ink);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.si-captain-score small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.si-captain-fixture {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.si-captain-fixture span {
+  color: var(--muted);
+}
+
+.si-captain-fixture strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Captaincy rankings */
+
+.si-captain-rankings {
+  margin-top: 1.5rem;
+}
+
+.si-captain-rankings h4 {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.si-captain-table th:nth-child(2),
+.si-captain-table td:nth-child(2) {
+  text-align: left;
+}
+
+.si-captain-table td:nth-child(2) {
+  font-weight: 400;
+}
+
+.si-captain-table-score {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Responsive captaincy section */
+
+@media (max-width: 640px) {
+  .si-captain-grid {
+    gap: 0.75rem;
+  }
+
+  .si-captain-card {
+    padding: 1rem;
+  }
+
+  .si-captain-card h4 {
+    font-size: 1.2rem;
+  }
+
+  .si-captain-score strong {
+    font-size: 1.8rem;
+  }
+
+  .si-captain-fixture {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  .si-captain-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Responsive squad rating overview */
+
+@media (max-width: 760px) {
+  .si-score-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .si-score:nth-child(3) {
+    border-left: none;
+  }
+
+  .si-score:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}

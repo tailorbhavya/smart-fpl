@@ -1,0 +1,6 @@
+line-length = 88
+target-version = "py310"
+
+[lint]
+# E/F = pycodestyle + pyflakes, I = import sorting, B = common bugs
+select = ["E", "F", "I", "B"]
